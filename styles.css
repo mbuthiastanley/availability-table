@@ -1,0 +1,155 @@
+/* --- CSS VARIABLES & THEME --- */
+:root {
+    /* Availability Heatmap Colors (0 to 5 people) */
+    --color0: #2a2f35; /* Empty/None */
+    --color1: #1e463a;
+    --color2: #1b634b;
+    --color3: #13855e;
+    --color4: #10a674;
+    --color5: #00ffaa;
+     /* Full Availability */
+
+    /* Border Variables */
+    --solid-border: 2px solid #3f4750;
+    --dashed-border: 2px dashed #3f4750;
+
+    /* Interface Colors */
+    --bg-dark: #12161a;
+    --card-bg: #1a1f26;
+    --text-main: #f0f4f8;
+    --text-muted: #8795a5;
+}
+
+/* --- GENERAL STYLES --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 600px;
+}
+
+h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    margin: 0 0 2rem 0;
+    font-size: 0.95rem;
+}
+
+/* --- TABLE STYLING --- */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    border: 1px solid #2e3640;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 1.2rem 1rem;
+}
+
+/* Headers */
+thead th {
+    background-color: #222932;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+th.time {
+    font-weight: 600;
+    color: var(--text-main);
+    background-color: #1e252e;
+    width: 25%;
+}
+
+/* Target td elements that are children of .sharp elements */
+.sharp td {
+  border-bottom: var(--solid-border);
+}
+
+/* Target td elements that are children of .half elements */
+.half td {
+  border-bottom: var(--dashed-border);
+}
+
+/* Remove bottom border from the last row for cleanliness */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- HEATMAP AVAILABILITY CLASSES --- */
+.available-0 { background-color: var(--color0); }
+.available-1 { background-color: var(--color1); }
+.available-2 { background-color: var(--color2); }
+.available-3 { background-color: var(--color3); }
+.available-4 { background-color: var(--color4); }
+.available-5 { background-color: var(--color5); }
+
+/* Add a subtle transition effect on hover over data cells */
+td[class^="available-"] {
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+td[class^="available-"]:hover {
+    opacity: 0.85;
+    transform: scale(0.98);
+}
+
+/* --- LEGEND STYLING --- */
+#legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: #1e252e;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+#legend span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#legend-gradient {
+  width: 100%;
+  height: 20px;
+  background-image: linear-gradient(
+    var(--color0) 0% 17%,
+    var(--color1) 17% 33%,
+    var(--color2) 33% 50%,
+    var(--color3) 50% 67%,
+    var(--color4) 67% 83%,
+    var(--color5) 83% 100%
+  );
+}
